@@ -1,1 +1,22 @@
-# My-Portfolio
+# Prince Rabadiya — Portfolio
+
+A simple, responsive portfolio and resume made with plain HTML and CSS.
+
+[![View resume PDF](https://img.shields.io/badge/View-Resume-734320?style=for-the-badge)](https://github.com/priince0/My-Portfolio/blob/main/resume.pdf)
+[![Download resume PDF](https://img.shields.io/badge/Download-PDF-C86D51?style=for-the-badge)](https://github.com/priince0/My-Portfolio/raw/refs/heads/main/resume.pdf)
+
+## View
+
+- [Portfolio](index.html)
+- [Resume in your browser](resume.html)
+- [Download the resume PDF](resume.pdf)
+
+## Run locally
+
+From this directory, start Python's built-in web server:
+
+```sh
+python3 -m http.server 8766
+```
+
+Then open [http://localhost:8766/](http://localhost:8766/) in your browser. Stop the server with `Ctrl+C`.
