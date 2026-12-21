@@ -2,12 +2,8 @@
 
 A simple, responsive portfolio and resume made with plain HTML and CSS.
 
-[![Open portfolio locally](https://img.shields.io/badge/Open-Portfolio-734320?style=for-the-badge)](index.html)
-[![View resume PDF](https://img.shields.io/badge/View-Resume-734320?style=for-the-badge)](https://github.com/priince0/My-Portfolio/blob/main/resume.pdf)
-[![Download resume PDF](https://img.shields.io/badge/Download-PDF-C86D51?style=for-the-badge)](https://github.com/priince0/My-Portfolio/raw/refs/heads/main/resume.pdf)
+[**Open portfolio ↗**](https://priince0.github.io/My-Portfolio/) · [View resume PDF](https://github.com/priince0/My-Portfolio/blob/main/resume.pdf) · [Download PDF ↓](https://github.com/priince0/My-Portfolio/raw/refs/heads/main/resume.pdf)
 
-From a local checkout, click **Open portfolio locally** above to open `index.html` directly. No server or build step is needed.
+The live portfolio opens in your browser without downloading the repository or starting a server.
 
-## View
-
-- [Open the resume PDF](resume.pdf)
+For a local checkout, open [index.html](index.html) directly; no build step or server is needed.
