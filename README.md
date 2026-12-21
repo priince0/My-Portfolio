@@ -2,8 +2,8 @@
 
 A simple, responsive portfolio and resume made with plain HTML and CSS.
 
-[![View resume PDF](https://img.shields.io/badge/View-Resume-734320?style=for-the-badge)](https://github.com/priince0/My-Portfolio/blob/main/resume.pdf)
-[![Download resume PDF](https://img.shields.io/badge/Download-PDF-C86D51?style=for-the-badge)](https://github.com/priince0/My-Portfolio/raw/refs/heads/main/resume.pdf)
+[![View resume PDF](https://img.shields.io/badge/View-Resume-734320?style=for-the-badge)](https://github.com/priince0/My-Portfolio/blob/priince0-portfolio-and-resume/resume.pdf)
+[![Download resume PDF](https://img.shields.io/badge/Download-PDF-C86D51?style=for-the-badge)](https://github.com/priince0/My-Portfolio/raw/refs/heads/priince0-portfolio-and-resume/resume.pdf)
 
 ## View
 
