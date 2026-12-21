@@ -5,7 +5,639 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Prince Rabadiya — first-year CSE (AI/ML) student, learning by building.">
     <title>Prince Rabadiya — Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+:root {
+  color-scheme: light;
+  --paper: #FAF7F2;
+  --ink: #231F20;
+  --muted: #705235;
+  --line: #CEAA8E;
+  --accent: #C86D51;
+  --accent-soft: #ECDDCE;
+  --link: #734320;
+  --page-width: 1160px;
+}
+
+.resume-page {
+  --paper: #F8FAFC;
+  --ink: #0F172A;
+  --muted: #334155;
+  --line: #DDE7D5;
+  --accent: #059669;
+  --accent-soft: #DDE7D5;
+  --link: #065F46;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--link);
+  text-decoration-color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.55rem 0.85rem;
+  transform: translateY(-160%);
+  background: var(--ink);
+  color: white;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  color: white;
+}
+
+.site-header,
+main,
+.site-footer {
+  width: min(var(--page-width), calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 88px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-mark {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.brand-mark img {
+  display: block;
+  width: 48px;
+  height: 56px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.site-header nav {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.88rem;
+}
+
+.site-header nav a,
+.site-footer a {
+  text-decoration: none;
+}
+
+.hero {
+  padding: clamp(5rem, 11vw, 9.5rem) 0 clamp(5rem, 9vw, 8rem);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.eyebrow-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 0.55rem 0.12rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero h1,
+.closing h2 {
+  margin: 1.3rem 0 2rem;
+  font-size: clamp(3rem, 7.7vw, 6.6rem);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1.02;
+}
+
+.hero h1 span,
+.closing h2 span {
+  color: var(--muted);
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.intro {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.text-link,
+.project-link,
+.entry-link,
+.resume-github {
+  color: var(--link);
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.text-link {
+  flex: 0 0 auto;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--link);
+}
+
+.text-link:hover {
+  border-color: var(--accent);
+}
+
+.text-link span {
+  margin-left: 0.4rem;
+}
+
+.section-rule {
+  border-top: 1px solid var(--line);
+}
+
+.about,
+.learning {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.7fr) 1.7fr;
+  gap: clamp(2rem, 7vw, 6rem);
+  padding: 5rem 0 5.8rem;
+}
+
+.about-copy {
+  max-width: 660px;
+}
+
+.about-copy p,
+.learning-content > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+}
+
+.about-copy p + p {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.learning-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learning-list li {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--link);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.learning-note {
+  max-width: 600px;
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.7fr) 1.7fr;
+  gap: clamp(2rem, 7vw, 6rem);
+  padding: 5rem 0 6rem;
+}
+
+.section-heading h2 {
+  margin: 0.7rem 0 0;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.project-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.project-list li {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 108px;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 160ms ease;
+}
+
+.project-list li:hover {
+  background: var(--accent-soft);
+}
+
+.project-number,
+.project-note {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.project-number {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-copy h3,
+.resume-entry h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.project-copy p,
+.resume-entry p {
+  max-width: 480px;
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.project-copy p + p {
+  margin-top: 0.45rem;
+  font-size: 0.84rem;
+}
+
+.project-link {
+  white-space: nowrap;
+}
+
+.closing {
+  padding: 5rem 0 6rem;
+}
+
+.closing h2 {
+  margin: 1rem 0 1.6rem;
+  font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+}
+
+.closing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  min-height: 76px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.resume {
+  max-width: 820px;
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0 5rem;
+}
+
+.resume-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.resume-heading h1 {
+  margin: 0.55rem 0 0;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.resume-contacts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-bottom: 0.35rem;
+}
+
+.resume-github,
+.resume-email {
+  color: var(--link);
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.resume-summary {
+  max-width: 640px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.resume-section {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 2rem;
+  padding: 1.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.resume-section > h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.resume-entry {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.resume-entry:last-child {
+  margin-bottom: 0;
+}
+
+.resume-entry h3 {
+  font-size: 0.97rem;
+}
+
+.resume-entry p {
+  font-size: 0.85rem;
+}
+
+.entry-note {
+  flex: 0 0 auto;
+  margin-top: 0 !important;
+}
+
+.entry-link {
+  flex: 0 0 auto;
+  font-size: 0.82rem;
+}
+
+.skill-line {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.skill-line span {
+  padding: 0 0.45rem;
+  color: var(--link);
+}
+
+.resume-note {
+  margin: 1.25rem 0 0 212px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 640px) {
+  .site-header,
+  main,
+  .site-footer {
+    width: calc(100% - 40px);
+  }
+
+  .site-header {
+    min-height: 72px;
+  }
+
+  .site-header nav {
+    gap: 1.25rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.75rem, 12.5vw, 4.4rem);
+  }
+
+  .hero-bottom {
+    align-items: start;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-block: 3.5rem 4rem;
+  }
+
+  .about,
+  .learning {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    padding-block: 3.5rem 4rem;
+  }
+
+  .project-list li {
+    grid-template-columns: 1.6rem 1fr;
+    gap: 0.75rem;
+  }
+
+  .project-link,
+  .project-note {
+    grid-column: 2;
+  }
+
+  .project-note {
+    margin-top: -0.65rem;
+  }
+
+  .site-footer {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding-block: 1rem;
+  }
+
+  .footer-note {
+    flex-basis: 100%;
+  }
+
+  .resume {
+    padding-top: 3.5rem;
+  }
+
+  .resume-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .resume-contacts {
+    gap: 1rem;
+    margin-bottom: 0;
+  }
+
+  .resume-section {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .resume-note {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 10pt;
+    line-height: 1.4;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .site-header,
+  .site-footer,
+  .screen-only,
+  .skip-link {
+    display: none !important;
+  }
+
+  main.resume {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .resume-heading {
+    padding-bottom: 12pt;
+    border-bottom-width: 1.5pt;
+  }
+
+  .resume-heading h1 {
+    font-size: 30pt;
+  }
+
+  .resume-section {
+    grid-template-columns: 130pt 1fr;
+    gap: 18pt;
+    padding: 12pt 0;
+    break-inside: avoid;
+  }
+
+  .resume-section > h2 {
+    font-size: 8pt;
+  }
+
+  .resume-entry h3 {
+    font-size: 10pt;
+  }
+
+  .resume-entry p {
+    color: var(--muted);
+    font-size: 9pt;
+  }
+
+  .resume-github,
+  .resume-email,
+  .entry-link {
+    color: var(--link);
+  }
+
+  .resume a[href^="https://"]::after {
+    content: " (" attr(href) ")";
+    overflow-wrap: anywhere;
+    font-size: 8pt;
+    font-weight: 400;
+    color: var(--link);
+  }
+
+  .skill-line {
+    font-size: 10pt;
+  }
+}
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -15,7 +647,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="#projects">Projects</a>
-        <a href="resume.html">Resume <span aria-hidden="true">↗</span></a>
+        <a href="resume.pdf">Resume PDF <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -103,7 +735,7 @@
 
     <footer class="site-footer">
       <span>Prince Rabadiya</span>
-      <a href="resume.html">View resume <span aria-hidden="true">↗</span></a>
+      <a href="resume.pdf">View resume PDF <span aria-hidden="true">↗</span></a>
       <a href="resume.pdf" download>Download resume PDF <span aria-hidden="true">↓</span></a>
     </footer>
   </body>
